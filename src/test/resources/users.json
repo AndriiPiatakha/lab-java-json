@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "Alice", "email": "alice@example.com", "age": 22},
+  {"id": 2, "name": "Bob",   "email": "bob_at_example.com", "age": 25},
+  {"id": 3, "name": "Eve",   "email": "eve@example.com", "age": 16},
+  {"id": 4, "name": "Max",   "email": "max@example.com", "age": 18}
+]
