@@ -13,16 +13,14 @@ import com.itbulls.learnit.jsonlab.model.User;
  */
 public class UserValidator {
 
-    // A conservative, readable email check for the lab.
-    // NOTE: For production, you might want a library or stronger validation.
     private static final Pattern EMAIL =
             Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
-    /**
-     * Returns true if the given user passes all checks.
-     */
     public boolean isValid(User u) {
-        // TODO: implement age >= 18 and email regex checks
-        return false;
+        if (u == null) return false;
+        if (u.getAge() < 18) return false;
+        String email = u.getEmail();
+        if (email == null || email.isBlank()) return false;
+        return EMAIL.matcher(email).matches();
     }
 }

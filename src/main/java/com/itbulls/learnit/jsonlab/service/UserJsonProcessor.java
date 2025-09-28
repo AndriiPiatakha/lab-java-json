@@ -17,20 +17,33 @@ public class UserJsonProcessor implements JsonProcessor {
 
     @Override
     public List<User> readUsers(Path input) throws Exception {
-        // TODO: read JSON array from "input" into List<User> using Jackson
-        // HINT: use mapper.getTypeFactory().constructCollectionType(List.class, User.class)
-        return List.of();
+        if (input == null || !Files.exists(input)) {
+            throw new IOException("Input file not found: " + input);
+        }
+        CollectionType type = mapper.getTypeFactory()
+                .constructCollectionType(List.class, User.class);
+        return mapper.readValue(input.toFile(), type);
     }
 
     @Override
     public ValidationSplit splitValidInvalid(List<User> users) {
-        // TODO: iterate and split into valid and invalid lists using validator.isValid(...)
-        return new ValidationSplit(List.of(), List.of());
+        List<User> valid = new ArrayList<>();
+        List<User> invalid = new ArrayList<>();
+        if (users != null) {
+            for (User u : users) {
+                if (validator.isValid(u)) valid.add(u);
+                else invalid.add(u);
+            }
+        }
+        return new ValidationSplit(valid, invalid);
     }
 
     @Override
     public void writeUsers(List<User> users, Path output) throws Exception {
-        // TODO: ensure parent directory exists, then write users as JSON array
-        // HINT: Files.createDirectories(output.getParent())
+        if (output == null) throw new IllegalArgumentException("output is null");
+        Path parent = output.getParent();
+        if (parent != null) Files.createDirectories(parent);
+        // Write array JSON; empty list -> "[]"
+        mapper.writerWithDefaultPrettyPrinter().writeValue(output.toFile(), users == null ? List.of() : users);
     }
 }
